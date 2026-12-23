@@ -2,7 +2,7 @@
 
 Masks yellow in the webcam picture by its HSV range and draws a box from the matching area.
 
-**More:** https://portfolio-zeta-flame-50.vercel.app/notebooks
+**More:** https://m-abdullah-ab.vercel.app/notebooks
 
 ## Run it
 
