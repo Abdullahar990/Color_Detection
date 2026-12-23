@@ -12,27 +12,34 @@ def get_limits(color):
     
     return lower_limit,upper_limit
 
-cap = cv.VideoCapture(0)
-Yellow = [0,255,255]
-while True:
-    ret, frame = cap.read()
-    if ret:
-        hsv_frame = cv.cvtColor(frame,cv.COLOR_BGR2HSV)
-        lower_limit,Upper_limit = get_limits(Yellow)
-        
-        mask = cv.inRange(hsv_frame,lower_limit,Upper_limit)
-        mask_ = Image.fromarray(mask)
-        
-        bbox = mask_.getbbox()
-        if bbox:
-            x1,y1,w,h = bbox
-            
-            cv.rectangle(frame,(x1,y1),(x1+w,y1+h),(0,255,0),3)
-        cv.imshow("frame",frame)
-        
+def find_box(frame,color):
+    hsv_frame = cv.cvtColor(frame,cv.COLOR_BGR2HSV)
+    lower_limit,upper_limit = get_limits(color)
+
+    mask = cv.inRange(hsv_frame,lower_limit,upper_limit)
+    return Image.fromarray(mask).getbbox()
+
+def draw_box(frame,color):
+    bbox = find_box(frame,color)
+    if bbox:
+        x1,y1,x2,y2 = bbox
+        cv.rectangle(frame,(x1,y1),(x2,y2),(0,255,0),3)
+    return frame
+
+def main():
+    cap = cv.VideoCapture(0)
+    Yellow = [0,255,255]
+    while True:
+        ret, frame = cap.read()
+        if not ret:
+            break
+        cv.imshow("frame",draw_box(frame,Yellow))
+
         if cv.waitKey(1) == ord('q'):
             break
-        
-        
-cap.release()
-cv.destroyAllWindows()
+
+    cap.release()
+    cv.destroyAllWindows()
+
+if __name__ == "__main__":
+    main()

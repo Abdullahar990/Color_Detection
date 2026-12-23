@@ -4,16 +4,29 @@ Masks yellow in the webcam picture by its HSV range and draws a box from the mat
 
 **More:** https://m-abdullah-ab.vercel.app/notebooks
 
+![The box drawn on a synthetic test picture](output.png)
+
+The picture is the program's box drawing run on a generated test image, not on a webcam frame.
+
 ## Run it
 
 ```sh
-pip install opencv-python pillow numpy
+pip install -r requirements.txt
 python Color_detection.py
 ```
 
 Press `q` to quit.
 
+## Tests
+
+```sh
+pip install pytest
+pytest
+```
+
+Tested: the box position on generated pictures. Not tested: the webcam and the window.
+
 ## Limits
 
 - Needs a webcam.
-- The box can be too large when the object is not near the top left corner, because corner coordinates are used as width and height.
+- One box is drawn around all yellow areas together.
